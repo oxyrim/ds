@@ -65,7 +65,7 @@ const UnifiedTheme = definePreset(Aura, {
       dark: {
         primary: {
           color:         '{blue.400}',
-          contrastColor: '{surface.900}',
+          contrastColor: '{surface.0}',
           hoverColor:    '{blue.300}',
           activeColor:   '{blue.200}'
         },
@@ -76,18 +76,18 @@ const UnifiedTheme = definePreset(Aura, {
           focusColor:     '{blue.200}'
         },
         surface: {
-          0:   '#1e293b',
-          50:  '#162032',
-          100: '#0f172a',
-          200: '#1e293b',
-          300: '#334155',
-          400: '#475569',
-          500: '#64748b',
-          600: '#94a3b8',
-          700: '#cbd5e1',
-          800: '#e2e8f0',
-          900: '#f1f5f9',
-          950: '#f8fafc'
+          0:   '#f1f5f9',  // text.color — primary text (near white)
+          50:  '#e2e8f0',
+          100: '#cbd5e1',
+          200: '#94a3b8',  // secondary text / muted
+          300: '#94a3b8',
+          400: '#64748b',  // placeholder / icon / mutedColor
+          500: '#475569',
+          600: '#334155',  // input borders
+          700: '#334155',  // content borders
+          800: '#253047',  // hover backgrounds  ← content.hoverBackground
+          900: '#1e293b',  // component backgrounds ← content.background
+          950: '#0f172a'   // deepest / form field background ← formField.background
         }
       }
     }
@@ -106,11 +106,7 @@ export const appConfig: ApplicationConfig = {
       theme: {
         preset: UnifiedTheme,
         options: {
-          darkModeSelector: '[data-theme="dark"]',
-          cssLayer: {
-            name: 'primeng',
-            order: 'tailwind-base, primeng, tailwind-utilities'
-          }
+          darkModeSelector: '[data-theme="dark"]'
         }
       }
     })

@@ -1,5 +1,4 @@
 <aside class="pipeline-overview">
-  <!-- Header -->
   <div class="overview__header">
     <h3 class="overview__title">Pipeline Overview</h3>
   </div>
@@ -8,23 +7,22 @@
   <section class="overview__section">
     <h4 class="overview__section-title">LOAN SOURCES</h4>
 
-    <!-- Donut Chart -->
     <div class="chart-wrapper">
       <p-chart type="doughnut" [data]="chartData" [options]="chartOptions" width="180" height="180" />
     </div>
 
-    <!-- Legend -->
     <div class="source-legend">
-      <div class="source-legend__item" *ngFor="let source of sources()">
-        <span class="source-legend__dot" [ngStyle]="{'background-color': source.color}"></span>
-        <div class="source-legend__info">
-          <span class="source-legend__label">{{ source.label }}</span>
-          <span class="source-legend__stat">{{ source.count | number }} ({{ source.percentage }}%)</span>
+      @for (source of sources(); track source.label) {
+        <div class="source-legend__item">
+          <span class="source-legend__dot" [style.background-color]="source.color"></span>
+          <div class="source-legend__info">
+            <span class="source-legend__label">{{ source.label }}</span>
+            <span class="source-legend__stat">{{ source.count | number }} ({{ source.percentage }}%)</span>
+          </div>
         </div>
-      </div>
+      }
     </div>
 
-    <!-- Totals -->
     <div class="overview__totals">
       <div class="overview__total-row">
         <span class="overview__total-label">Total Loans</span>
@@ -37,31 +35,28 @@
     </div>
   </section>
 
-  <div class="overview__divider"></div>
+  <p-divider styleClass="overview-divider" />
 
   <!-- Status Breakdown -->
   <section class="overview__section">
     <h4 class="overview__section-title">STATUS BREAKDOWN</h4>
     <div class="status-breakdown">
       <div class="status-row">
-        <span class="status-dot status-dot--success"></span>
-        <span class="status-row__label">Ready for Pricing</span>
+        <p-tag value="Ready for Pricing" severity="success" />
         <span class="status-row__count">{{ summary().readyForPricing | number }}</span>
       </div>
       <div class="status-row">
-        <span class="status-dot status-dot--warning"></span>
-        <span class="status-row__label">Missing Data</span>
+        <p-tag value="Missing Data" severity="warn" />
         <span class="status-row__count">{{ summary().missingData | number }}</span>
       </div>
       <div class="status-row">
-        <span class="status-dot status-dot--neutral"></span>
-        <span class="status-row__label">Ineligible</span>
+        <p-tag value="Ineligible" severity="danger" />
         <span class="status-row__count">{{ summary().ineligible | number }}</span>
       </div>
     </div>
   </section>
 
-  <div class="overview__divider"></div>
+  <p-divider styleClass="overview-divider" />
 
   <!-- Import Loans -->
   <section class="overview__section">
@@ -69,10 +64,10 @@
     <p class="overview__description">
       Add loans that were not underwritten in Desktop Underwriter.
     </p>
-    <button pButton label="Import Loans" icon="pi pi-cloud-upload" class="p-button-outlined p-button-sm overview__action-btn"></button>
+    <p-button label="Import Loans" icon="pi pi-cloud-upload" severity="secondary" [outlined]="true" class="overview__action-btn"></p-button>
   </section>
 
-  <div class="overview__divider"></div>
+  <p-divider styleClass="overview-divider" />
 
   <!-- Need Help -->
   <section class="overview__section">
@@ -80,8 +75,6 @@
     <p class="overview__description">
       Learn more about imported loans and eligibility requirements.
     </p>
-    <a href="#" class="overview__link" (click)="$event.preventDefault()">
-      Learn more <i class="pi pi-external-link"></i>
-    </a>
+    <p-button label="Learn more" icon="pi pi-external-link" iconPos="right" [link]="true" styleClass="overview__link-btn" />
   </section>
 </aside>

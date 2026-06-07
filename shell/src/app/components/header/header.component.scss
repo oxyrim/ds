@@ -13,12 +13,6 @@
   z-index: 50;
 }
 
-.header__left {
-  display: flex;
-  align-items: center;
-  gap: var(--ds-space-3);
-}
-
 .header__brand-hint {
   display: flex;
   align-items: center;
@@ -32,6 +26,7 @@
 }
 
 .header__right {
+  margin-left: auto;
   display: flex;
   align-items: center;
   gap: var(--ds-space-1);

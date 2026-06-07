@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { ButtonModule } from 'primeng/button';
 import { LoanPipelineComponent } from '../components/loan-pipeline/loan-pipeline.component';
 import { PipelineOverviewComponent } from '../components/pipeline-overview/pipeline-overview.component';
 import { SummaryCardsComponent } from '../components/summary-cards/summary-cards.component';
@@ -11,7 +12,7 @@ import { SummaryCardsComponent } from '../components/summary-cards/summary-cards
 @Component({
   selector: 'app-loan-pipeline-entry',
   standalone: true,
-  imports: [LoanPipelineComponent, PipelineOverviewComponent, SummaryCardsComponent],
+  imports: [ButtonModule, LoanPipelineComponent, PipelineOverviewComponent, SummaryCardsComponent],
   templateUrl: './entry.component.html',
   styleUrl: './entry.component.scss'
 })

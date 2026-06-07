@@ -6,7 +6,7 @@ const mfConfig = withModuleFederationPlugin({
     './Component': './src/app/remote-entry/entry.component.ts'
   },
   shared: {
-    ...shareAll({ singleton: true, strictVersion: true, requiredVersion: 'auto' })
+    ...shareAll({ singleton: true, strictVersion: false, requiredVersion: 'auto' })
   }
 });
 

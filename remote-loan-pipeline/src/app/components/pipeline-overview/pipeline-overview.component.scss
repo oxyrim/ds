@@ -39,10 +39,8 @@
   margin-bottom: var(--ds-space-3);
 }
 
-.overview__divider {
-  border-top: 1px solid var(--ds-border-color);
-  margin: 0;
-}
+// p-divider margin controlled via styleClass
+::ng-deep .overview-divider { margin: 0 !important; }
 
 // Chart
 .chart-wrapper {
@@ -126,24 +124,8 @@
 .status-row {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--ds-space-2);
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  flex-shrink: 0;
-
-  &--success { background: var(--ds-color-success); }
-  &--warning { background: var(--ds-color-warning); }
-  &--neutral { background: var(--ds-color-neutral); }
-}
-
-.status-row__label {
-  flex: 1;
-  font-size: var(--ds-font-size-sm);
-  color: var(--ds-text-secondary);
 }
 
 .status-row__count {
@@ -153,28 +135,12 @@
 }
 
 // Actions
-.overview__action-btn {
-  width: 100% !important;
-  justify-content: center !important;
-  margin-top: var(--ds-space-1);
-}
+.overview__action-btn { width: 100%; }
+.overview__link-btn { padding-left: 0 !important; }
 
 .overview__description {
   font-size: var(--ds-font-size-sm);
   color: var(--ds-text-secondary);
   line-height: 1.5;
   margin-bottom: var(--ds-space-3);
-}
-
-.overview__link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--ds-space-1);
-  font-size: var(--ds-font-size-sm);
-  color: var(--ds-text-link);
-  text-decoration: none;
-  font-weight: var(--ds-font-weight-medium);
-
-  &:hover { text-decoration: underline; }
-  i { font-size: 11px; }
 }

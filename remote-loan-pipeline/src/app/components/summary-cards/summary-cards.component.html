@@ -1,37 +1,33 @@
 <div class="summary-cards">
-  <!-- Total Loans -->
-  <div class="summary-card summary-card--total">
-    <div class="summary-card__icon">
-      <i class="pi pi-list"></i>
-    </div>
-    <div class="summary-card__body">
-      <div class="summary-card__label">Total Loans</div>
-      <div class="summary-card__value">{{ summary().totalLoans | number }}</div>
-      <div class="summary-card__sub">Total UPB {{ formatUpb(summary().totalUpb) }}</div>
-    </div>
-  </div>
 
-  <!-- Ready for Pricing -->
-  <div class="summary-card summary-card--ready">
-    <div class="summary-card__icon summary-card__icon--success">
-      <i class="pi pi-check-circle"></i>
-    </div>
-    <div class="summary-card__body">
-      <div class="summary-card__label">Ready for Pricing</div>
-      <div class="summary-card__value">{{ summary().readyForPricing | number }}</div>
-      <div class="summary-card__sub">Total UPB {{ formatUpb(summary().readyForPricingUpb) }}</div>
-    </div>
-  </div>
+  <p-card>
+    <ng-template pTemplate="content">
+      <div class="metric-card">
+        <div class="metric-card__icon">
+          <i class="pi pi-list"></i>
+        </div>
+        <div class="metric-card__body">
+          <span class="metric-card__label">Total Loans</span>
+          <span class="metric-card__value">{{ summary().totalLoans | number }}</span>
+          <span class="metric-card__sub">Total UPB {{ formatUpb(summary().totalUpb) }}</span>
+        </div>
+      </div>
+    </ng-template>
+  </p-card>
 
-  <!-- Missing Data -->
-  <div class="summary-card summary-card--missing">
-    <div class="summary-card__icon summary-card__icon--warning">
-      <i class="pi pi-exclamation-triangle"></i>
-    </div>
-    <div class="summary-card__body">
-      <div class="summary-card__label">Missing Data</div>
-      <div class="summary-card__value">{{ summary().missingData | number }}</div>
-      <div class="summary-card__sub">Total UPB {{ formatUpb(summary().missingDataUpb) }}</div>
-    </div>
-  </div>
+  <p-card>
+    <ng-template pTemplate="content">
+      <div class="metric-card">
+        <div class="metric-card__icon metric-card__icon--success">
+          <i class="pi pi-check-circle"></i>
+        </div>
+        <div class="metric-card__body">
+          <span class="metric-card__label">Ready for Pricing</span>
+          <span class="metric-card__value">{{ summary().readyForPricing | number }}</span>
+          <span class="metric-card__sub">Total UPB {{ formatUpb(summary().readyForPricingUpb) }}</span>
+        </div>
+      </div>
+    </ng-template>
+  </p-card>
+
 </div>

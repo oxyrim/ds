@@ -1,13 +1,15 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { NgFor, NgStyle, DecimalPipe } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
 import { ButtonModule } from 'primeng/button';
 import { ChartModule } from 'primeng/chart';
+import { TagModule } from 'primeng/tag';
+import { DividerModule } from 'primeng/divider';
 import { LoanDataService } from '../../services/loan-data.service';
 
 @Component({
   selector: 'app-pipeline-overview',
   standalone: true,
-  imports: [NgFor, NgStyle, ButtonModule, ChartModule, DecimalPipe],
+  imports: [DecimalPipe, ButtonModule, ChartModule, TagModule, DividerModule],
   templateUrl: './pipeline-overview.component.html',
   styleUrl: './pipeline-overview.component.scss'
 })

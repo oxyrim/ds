@@ -1,11 +1,12 @@
-import { Component, inject, computed } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
+import { CardModule } from 'primeng/card';
 import { LoanDataService } from '../../services/loan-data.service';
 
 @Component({
   selector: 'app-summary-cards',
   standalone: true,
-  imports: [DecimalPipe],
+  imports: [DecimalPipe, CardModule],
   templateUrl: './summary-cards.component.html',
   styleUrl: './summary-cards.component.scss'
 })

@@ -1,133 +1,107 @@
-import { Component, inject, signal, computed } from '@angular/core';
-import { NgFor, NgIf, NgClass, DecimalPipe } from '@angular/common';
+import { Component, inject, computed, ViewChild } from '@angular/core';
+import { DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
-import { CheckboxModule } from 'primeng/checkbox';
-import { TooltipModule } from 'primeng/tooltip';
-import { TagModule } from 'primeng/tag';
-import { MenuModule } from 'primeng/menu';
+import { TableModule } from 'primeng/table';
+import { PaginatorModule } from 'primeng/paginator';
 import { InputTextModule } from 'primeng/inputtext';
-import { RadioButtonModule } from 'primeng/radiobutton';
+import { IconFieldModule } from 'primeng/iconfield';
+import { InputIconModule } from 'primeng/inputicon';
+import { TagModule } from 'primeng/tag';
+import { TooltipModule } from 'primeng/tooltip';
+import { SelectModule } from 'primeng/select';
+import { SelectButtonModule } from 'primeng/selectbutton';
+import { MenuModule } from 'primeng/menu';
+import { Menu } from 'primeng/menu';
+import { MenuItem } from 'primeng/api';
 import { LoanDataService } from '../../services/loan-data.service';
 import { Loan } from '../../models/loan.model';
-
-interface PageOption { label: string; value: number; }
 
 @Component({
   selector: 'app-loan-pipeline',
   standalone: true,
   imports: [
-    NgFor, NgIf, NgClass, DecimalPipe, FormsModule,
-    ButtonModule, CheckboxModule, TooltipModule, TagModule, MenuModule,
-    InputTextModule, RadioButtonModule
+    DecimalPipe, FormsModule,
+    ButtonModule, TableModule, PaginatorModule, InputTextModule, IconFieldModule, InputIconModule,
+    TagModule, TooltipModule, SelectModule, SelectButtonModule, MenuModule
   ],
   templateUrl: './loan-pipeline.component.html',
   styleUrl: './loan-pipeline.component.scss'
 })
 export class LoanPipelineComponent {
+  @ViewChild('rowMenu') rowMenu!: Menu;
+
   protected svc = inject(LoanDataService);
   protected Math = Math;
 
   protected searchValue = '';
+
+  protected identifierOptions = [
+    { label: 'Case File ID', value: 'case' },
+    { label: 'Seller Loan ID', value: 'seller' }
+  ];
   protected identifierType: 'case' | 'seller' = 'case';
-  protected pageSizeOptions: PageOption[] = [
-    { label: '25 / page', value: 25 },
-    { label: '50 / page', value: 50 },
-    { label: '100 / page', value: 100 }
-  ];
-  protected showPageSizes = false;
 
-  protected loans = this.svc.pagedLoans;
+  protected dateRangeOptions = [
+    { label: 'Last 7 Days',  value: '7d'  },
+    { label: 'Last 30 Days', value: '30d' },
+    { label: 'Last 90 Days', value: '90d' },
+    { label: 'This Year',    value: 'ytd' }
+  ];
+  protected selectedDateRange = '7d';
+
+  protected loans        = this.svc.pagedLoans;
   protected totalRecords = this.svc.totalRecords;
-  protected currentPage = this.svc.currentPage;
-  protected pageSize = this.svc.pageSize;
-  protected selectedIds = this.svc.selectedIds;
+  protected currentPage  = this.svc.currentPage;
+  protected pageSize     = this.svc.pageSize;
 
-  protected rowMenuItems = [
-    { label: 'View Details', icon: 'pi pi-eye' },
-    { label: 'Refresh Price', icon: 'pi pi-refresh' },
-    { label: 'Mark as Ineligible', icon: 'pi pi-ban' },
-    { label: 'separator', separator: true },
-    { label: 'Remove from Pipeline', icon: 'pi pi-trash', styleClass: 'danger-item' }
+  protected selectedLoans: Loan[] = [];
+
+  protected rowMenuItems: MenuItem[] = [
+    { label: 'View Details',         icon: 'pi pi-eye'     },
+    { label: 'Refresh Price',        icon: 'pi pi-refresh' },
+    { label: 'Mark as Ineligible',   icon: 'pi pi-ban'     },
+    { separator: true },
+    { label: 'Remove from Pipeline', icon: 'pi pi-trash',  styleClass: 'danger-item' }
   ];
 
-  protected totalPages = computed(() => Math.ceil(this.totalRecords() / this.pageSize()));
+  protected first        = computed(() => this.currentPage() * this.pageSize());
+  protected showingStart = computed(() => this.currentPage() * this.pageSize() + 1);
+  protected showingEnd   = computed(() => Math.min((this.currentPage() + 1) * this.pageSize(), this.totalRecords()));
 
-  protected pageNumbers = computed(() => {
-    const total = this.totalPages();
-    const current = this.currentPage();
-    if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
-    const pages: (number | '...')[] = [1];
-    if (current > 3) pages.push('...');
-    for (let i = Math.max(2, current); i <= Math.min(total - 1, current + 2); i++) {
-      pages.push(i);
-    }
-    if (current < total - 3) pages.push('...');
-    pages.push(total);
-    return pages;
-  });
+  get selectionCount() { return this.selectedLoans.length; }
+  get selectionUpb()   { return this.selectedLoans.reduce((s, l) => s + l.upb, 0); }
 
-  protected allPageSelected = computed(() => {
-    const loans = this.loans();
-    return loans.length > 0 && loans.every(l => this.selectedIds().has(l.id));
-  });
+  onSearch(value: string): void { this.svc.setSearch(value); }
 
-  onSearch(value: string): void {
-    this.searchValue = value;
-    this.svc.setSearch(value);
+  onPageChange(event: any): void {
+    this.svc.setPage(event.page);
+    this.svc.pageSize.set(event.rows);
   }
 
-  onSelectAll(checked: boolean): void {
-    this.svc.selectAll(checked);
-  }
+  openRowMenu(event: Event): void { this.rowMenu.toggle(event); }
 
-  onSelectRow(id: string): void {
-    this.svc.toggleSelection(id);
-  }
+  clearSelection(): void { this.selectedLoans = []; }
+  refreshPricing(): void { /* mock */ }
+  proposeCommitment(): void { /* mock */ }
 
-  goToPage(page: number | '...'): void {
-    if (page === '...') return;
-    this.svc.setPage(page - 1);
-  }
-
-  prevPage(): void {
-    if (this.currentPage() > 0) this.svc.setPage(this.currentPage() - 1);
-  }
-
-  nextPage(): void {
-    if (this.currentPage() < this.totalPages() - 1) this.svc.setPage(this.currentPage() + 1);
-  }
-
-  setPageSize(size: number): void {
-    this.svc.pageSize.set(size);
-    this.svc.setPage(0);
-    this.showPageSizes = false;
-  }
-
-  clearSelection(): void { this.svc.selectAll(false); }
-
-  refreshPricing(): void { /* mock action */ }
-
-  proposeCommitment(): void { /* mock action */ }
-
-  getStatusClass(status: string): string {
-    if (status === 'Ready for Pricing') return 'status--ready';
-    if (status === 'Missing Data') return 'status--missing';
-    return 'status--ineligible';
+  getStatusSeverity(status: string): 'success' | 'warn' | 'danger' | 'secondary' | 'info' {
+    const map: Record<string, 'success' | 'warn' | 'danger' | 'secondary' | 'info'> = {
+      'Ready for Pricing': 'success',
+      'Missing Data':      'warn',
+      'Ineligible':        'danger',
+      'Priced':            'info',
+      'Committed':         'secondary'
+    };
+    return map[status] ?? 'secondary';
   }
 
   getLlpaClass(value: number | null): string {
-    if (!value) return '';
+    if (value == null) return '';
     return value < 0 ? 'price--negative' : 'price--positive';
   }
 
-  formatUpb = (v: number) => this.svc.formatUpb(v);
+  formatUpb   = (v: number)       => this.svc.formatUpb(v);
   formatPrice = (v: number | null) => this.svc.formatPrice(v);
-  formatDate = (d: Date) => this.svc.formatDate(d);
-
-  get selectionCount() { return this.svc.selectionCount; }
-  get selectionUpb() { return this.svc.selectionUpb; }
-
-  showingStart = computed(() => this.currentPage() * this.pageSize() + 1);
-  showingEnd = computed(() => Math.min((this.currentPage() + 1) * this.pageSize(), this.totalRecords()));
+  formatDate  = (d: Date)          => this.svc.formatDate(d);
 }

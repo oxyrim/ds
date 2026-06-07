@@ -23,19 +23,19 @@
   --ds-color-primary-light: var(--ds-color-primary-50);
 
   // --- Sidebar ---
-  --ds-sidebar-bg:           #ffffff;
-  --ds-sidebar-bg-hover:     #f1f5f9;
-  --ds-sidebar-bg-active:    rgba(37, 99, 235, 0.08);
-  --ds-sidebar-border:       #e2e8f0;
-  --ds-sidebar-text:         #64748b;
-  --ds-sidebar-text-hover:   #1e293b;
-  --ds-sidebar-text-active:  #1d4ed8;
-  --ds-sidebar-icon:         #94a3b8;
-  --ds-sidebar-icon-active:  #2563eb;
-  --ds-sidebar-section-text: #94a3b8;
+  --ds-sidebar-bg:           #1b2739;
+  --ds-sidebar-bg-hover:     #243247;
+  --ds-sidebar-bg-active:    rgba(59, 130, 246, 0.15);
+  --ds-sidebar-border:       #253348;
+  --ds-sidebar-text:         #8fa4b8;
+  --ds-sidebar-text-hover:   #c8d8e8;
+  --ds-sidebar-text-active:  #ffffff;
+  --ds-sidebar-icon:         #6b88a4;
+  --ds-sidebar-icon-active:  var(--ds-color-primary-400);
+  --ds-sidebar-section-text: #4d6578;
   --ds-sidebar-width:        220px;
   --ds-sidebar-width-collapsed: 60px;
-  --ds-sidebar-logo-bg:      #1b2739;
+  --ds-sidebar-logo-bg:      #151f2e;
 
   // --- Backgrounds ---
   --ds-bg-app:       #f1f4f8;
@@ -116,19 +116,6 @@
 // DARK MODE OVERRIDES
 // =============================================================================
 [data-theme='dark'] {
-  // --- Sidebar ---
-  --ds-sidebar-bg:           #1b2739;
-  --ds-sidebar-bg-hover:     #243247;
-  --ds-sidebar-bg-active:    rgba(59, 130, 246, 0.15);
-  --ds-sidebar-border:       #253348;
-  --ds-sidebar-text:         #8fa4b8;
-  --ds-sidebar-text-hover:   #c8d8e8;
-  --ds-sidebar-text-active:  #ffffff;
-  --ds-sidebar-icon:         #6b88a4;
-  --ds-sidebar-icon-active:  var(--ds-color-primary-400);
-  --ds-sidebar-section-text: #4d6578;
-  --ds-sidebar-logo-bg:      #151f2e;
-
   --ds-bg-app:       #0f172a;
   --ds-bg-surface:   #1e293b;
   --ds-bg-surface-2: #0f172a;
