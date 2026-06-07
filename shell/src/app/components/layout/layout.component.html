@@ -1,0 +1,18 @@
+<div class="app-wrapper" [attr.data-theme]="theme.theme()">
+  <!-- Sidebar -->
+  <app-sidebar
+    [collapsed]="sidebarCollapsed()"
+    (toggleCollapse)="toggleSidebar()"
+  />
+
+  <!-- Main area -->
+  <main class="main-container" [class.sidebar-collapsed]="sidebarCollapsed()">
+    <!-- Top header -->
+    <app-header />
+
+    <!-- Routed microfrontend content -->
+    <div class="page-content">
+      <router-outlet />
+    </div>
+  </main>
+</div>

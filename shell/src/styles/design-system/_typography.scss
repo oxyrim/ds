@@ -1,0 +1,75 @@
+// =============================================================================
+// TYPOGRAPHY — Unified Platform Design System
+// =============================================================================
+
+:root {
+  --ds-font-family:      -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-family-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+
+  --ds-font-size-xs:   11px;
+  --ds-font-size-sm:   12px;
+  --ds-font-size-base: 13px;
+  --ds-font-size-md:   14px;
+  --ds-font-size-lg:   16px;
+  --ds-font-size-xl:   18px;
+  --ds-font-size-2xl:  20px;
+  --ds-font-size-3xl:  24px;
+  --ds-font-size-4xl:  28px;
+
+  --ds-font-weight-normal:   400;
+  --ds-font-weight-medium:   500;
+  --ds-font-weight-semibold: 600;
+  --ds-font-weight-bold:     700;
+
+  --ds-line-height-tight:  1.25;
+  --ds-line-height-normal: 1.5;
+  --ds-line-height-loose:  1.75;
+
+  --ds-letter-spacing-tight:  -0.01em;
+  --ds-letter-spacing-normal: 0;
+  --ds-letter-spacing-wide:   0.02em;
+  --ds-letter-spacing-wider:  0.05em;
+}
+
+// Typography classes
+.ds-text-xs       { font-size: var(--ds-font-size-xs); }
+.ds-text-sm       { font-size: var(--ds-font-size-sm); }
+.ds-text-base     { font-size: var(--ds-font-size-base); }
+.ds-text-md       { font-size: var(--ds-font-size-md); }
+.ds-text-lg       { font-size: var(--ds-font-size-lg); }
+.ds-text-xl       { font-size: var(--ds-font-size-xl); }
+.ds-text-2xl      { font-size: var(--ds-font-size-2xl); }
+.ds-text-3xl      { font-size: var(--ds-font-size-3xl); }
+
+.ds-font-normal   { font-weight: var(--ds-font-weight-normal); }
+.ds-font-medium   { font-weight: var(--ds-font-weight-medium); }
+.ds-font-semibold { font-weight: var(--ds-font-weight-semibold); }
+.ds-font-bold     { font-weight: var(--ds-font-weight-bold); }
+
+.ds-text-primary   { color: var(--ds-text-primary); }
+.ds-text-secondary { color: var(--ds-text-secondary); }
+.ds-text-tertiary  { color: var(--ds-text-tertiary); }
+.ds-text-link      { color: var(--ds-text-link); }
+
+// Heading styles
+.ds-heading-page {
+  font-size: var(--ds-font-size-2xl);
+  font-weight: var(--ds-font-weight-bold);
+  color: var(--ds-text-primary);
+  letter-spacing: var(--ds-letter-spacing-tight);
+  line-height: var(--ds-line-height-tight);
+}
+
+.ds-heading-section {
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-semibold);
+  color: var(--ds-sidebar-section-text);
+  letter-spacing: var(--ds-letter-spacing-wider);
+  text-transform: uppercase;
+}
+
+.ds-label {
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+  color: var(--ds-text-secondary);
+}

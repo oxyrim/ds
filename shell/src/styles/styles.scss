@@ -1,0 +1,133 @@
+// =============================================================================
+// GLOBAL STYLES — Shell entry point
+// Imports design system and sets global resets.
+// Microfrontends inherit CSS variables from this stylesheet.
+// =============================================================================
+
+// PrimeNG — base styles (loaded before custom overrides)
+@import 'primeicons/primeicons.css';
+
+// Design System
+// stylelint-disable-next-line
+@import 'design-system/tokens';
+@import 'design-system/typography';
+@import 'design-system/spacing';
+@import 'design-system/components';
+@import 'design-system/primeng';
+
+// =============================================================================
+// GLOBAL RESET & BASE
+// =============================================================================
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-base);
+  color: var(--ds-text-primary);
+  background: var(--ds-bg-app);
+  line-height: var(--ds-line-height-normal);
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--ds-text-link);
+  text-decoration: none;
+  &:hover { text-decoration: underline; }
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input, select, textarea {
+  font-family: inherit;
+}
+
+// Scrollbar styling
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--ds-border-color-strong);
+  border-radius: 3px;
+
+  &:hover { background: var(--ds-text-tertiary); }
+}
+
+// =============================================================================
+// ANIMATION UTILITIES
+// =============================================================================
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.ds-animate-fade-in { animation: fadeIn 200ms ease forwards; }
+
+// =============================================================================
+// SHELL LAYOUT
+// =============================================================================
+.app-wrapper {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--ds-bg-app);
+}
+
+.main-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-left: var(--ds-sidebar-width);
+  transition: margin-left var(--ds-transition-normal);
+  min-width: 0;
+  height: 100vh;
+  overflow: hidden;
+
+  &.sidebar-collapsed {
+    margin-left: var(--ds-sidebar-width-collapsed);
+  }
+}
+
+.page-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--ds-space-6);
+}
+
+// =============================================================================
+// RESPONSIVE
+// =============================================================================
+@media (max-width: 1024px) {
+  .main-container {
+    margin-left: var(--ds-sidebar-width-collapsed);
+  }
+}
+
+@media (max-width: 768px) {
+  .main-container {
+    margin-left: 0;
+  }
+
+  .page-content {
+    padding: var(--ds-space-4);
+  }
+}

@@ -1,0 +1,158 @@
+// =============================================================================
+// DESIGN TOKENS — Unified Platform Design System
+// Light mode variables defined at :root; dark mode overrides via [data-theme="dark"]
+// These CSS custom properties are inherited by all microfrontends in the same DOM.
+// =============================================================================
+
+:root,
+[data-theme='light'] {
+  // --- Brand / Primary ---
+  --ds-color-primary-50:  #eff6ff;
+  --ds-color-primary-100: #dbeafe;
+  --ds-color-primary-200: #bfdbfe;
+  --ds-color-primary-300: #93c5fd;
+  --ds-color-primary-400: #60a5fa;
+  --ds-color-primary-500: #3b82f6;
+  --ds-color-primary-600: #2563eb;
+  --ds-color-primary-700: #1d4ed8;
+  --ds-color-primary-800: #1e40af;
+  --ds-color-primary-900: #1e3a8a;
+
+  --ds-color-primary:       var(--ds-color-primary-600);
+  --ds-color-primary-hover: var(--ds-color-primary-700);
+  --ds-color-primary-light: var(--ds-color-primary-50);
+
+  // --- Sidebar ---
+  --ds-sidebar-bg:           #ffffff;
+  --ds-sidebar-bg-hover:     #f1f5f9;
+  --ds-sidebar-bg-active:    rgba(37, 99, 235, 0.08);
+  --ds-sidebar-border:       #e2e8f0;
+  --ds-sidebar-text:         #64748b;
+  --ds-sidebar-text-hover:   #1e293b;
+  --ds-sidebar-text-active:  #1d4ed8;
+  --ds-sidebar-icon:         #94a3b8;
+  --ds-sidebar-icon-active:  #2563eb;
+  --ds-sidebar-section-text: #94a3b8;
+  --ds-sidebar-width:        220px;
+  --ds-sidebar-width-collapsed: 60px;
+  --ds-sidebar-logo-bg:      #1b2739;
+
+  // --- Backgrounds ---
+  --ds-bg-app:       #f1f4f8;
+  --ds-bg-surface:   #ffffff;
+  --ds-bg-surface-2: #f8fafc;
+  --ds-bg-overlay:   rgba(0, 0, 0, 0.5);
+
+  // --- Text ---
+  --ds-text-primary:   #0f172a;
+  --ds-text-secondary: #475569;
+  --ds-text-tertiary:  #94a3b8;
+  --ds-text-disabled:  #cbd5e1;
+  --ds-text-inverse:   #ffffff;
+  --ds-text-link:      var(--ds-color-primary-600);
+
+  // --- Borders ---
+  --ds-border-color:       #e2e8f0;
+  --ds-border-color-strong: #cbd5e1;
+  --ds-border-radius-sm:   4px;
+  --ds-border-radius-md:   6px;
+  --ds-border-radius-lg:   8px;
+  --ds-border-radius-xl:   12px;
+  --ds-border-radius-full: 9999px;
+
+  // --- Shadows ---
+  --ds-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --ds-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --ds-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.06);
+  --ds-shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+  --ds-shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.1), 0 10px 10px rgba(0, 0, 0, 0.04);
+
+  // --- Status Colors ---
+  --ds-color-success:        #22c55e;
+  --ds-color-success-bg:     #f0fdf4;
+  --ds-color-success-border: #bbf7d0;
+  --ds-color-success-text:   #166534;
+
+  --ds-color-warning:        #f59e0b;
+  --ds-color-warning-bg:     #fffbeb;
+  --ds-color-warning-border: #fde68a;
+  --ds-color-warning-text:   #92400e;
+
+  --ds-color-danger:         #ef4444;
+  --ds-color-danger-bg:      #fef2f2;
+  --ds-color-danger-border:  #fecaca;
+  --ds-color-danger-text:    #991b1b;
+
+  --ds-color-info:           #3b82f6;
+  --ds-color-info-bg:        #eff6ff;
+  --ds-color-info-border:    #bfdbfe;
+  --ds-color-info-text:      #1e40af;
+
+  --ds-color-neutral:        #94a3b8;
+  --ds-color-neutral-bg:     #f8fafc;
+  --ds-color-neutral-border: #e2e8f0;
+  --ds-color-neutral-text:   #475569;
+
+  // --- Header ---
+  --ds-header-bg:     #ffffff;
+  --ds-header-border: #e2e8f0;
+  --ds-header-height: 60px;
+
+  // --- Table ---
+  --ds-table-header-bg:    #f8fafc;
+  --ds-table-row-bg:       #ffffff;
+  --ds-table-row-bg-alt:   #fafbfc;
+  --ds-table-row-hover:    #f1f5f9;
+  --ds-table-border:       #e2e8f0;
+  --ds-table-header-text:  #64748b;
+
+  // --- Transition ---
+  --ds-transition-fast:   150ms ease;
+  --ds-transition-normal: 250ms ease;
+  --ds-transition-slow:   400ms ease;
+}
+
+// =============================================================================
+// DARK MODE OVERRIDES
+// =============================================================================
+[data-theme='dark'] {
+  // --- Sidebar ---
+  --ds-sidebar-bg:           #1b2739;
+  --ds-sidebar-bg-hover:     #243247;
+  --ds-sidebar-bg-active:    rgba(59, 130, 246, 0.15);
+  --ds-sidebar-border:       #253348;
+  --ds-sidebar-text:         #8fa4b8;
+  --ds-sidebar-text-hover:   #c8d8e8;
+  --ds-sidebar-text-active:  #ffffff;
+  --ds-sidebar-icon:         #6b88a4;
+  --ds-sidebar-icon-active:  var(--ds-color-primary-400);
+  --ds-sidebar-section-text: #4d6578;
+  --ds-sidebar-logo-bg:      #151f2e;
+
+  --ds-bg-app:       #0f172a;
+  --ds-bg-surface:   #1e293b;
+  --ds-bg-surface-2: #0f172a;
+
+  --ds-text-primary:   #f1f5f9;
+  --ds-text-secondary: #94a3b8;
+  --ds-text-tertiary:  #64748b;
+  --ds-text-disabled:  #334155;
+
+  --ds-border-color:        #1e293b;
+  --ds-border-color-strong: #334155;
+
+  --ds-header-bg:     #1e293b;
+  --ds-header-border: #334155;
+
+  --ds-table-header-bg:    #1e293b;
+  --ds-table-row-bg:       #1e293b;
+  --ds-table-row-bg-alt:   #162032;
+  --ds-table-row-hover:    #253047;
+  --ds-table-border:       #334155;
+  --ds-table-header-text:  #94a3b8;
+
+  --ds-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --ds-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --ds-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.3);
+  --ds-shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.4), 0 4px 6px rgba(0, 0, 0, 0.2);
+}

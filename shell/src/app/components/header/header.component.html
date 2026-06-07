@@ -1,0 +1,106 @@
+<header class="app-header">
+  <!-- Left: breadcrumb area (empty — page content owns its title) -->
+  <div class="header__left">
+    <div class="header__brand-hint">
+      <span class="header__brand-label">Unified Platform</span>
+    </div>
+  </div>
+
+  <!-- Right: actions bar -->
+  <div class="header__right">
+    <!-- Theme Toggle -->
+    <button
+      class="header__icon-btn"
+      (click)="theme.toggleTheme()"
+      [pTooltip]="theme.isDark() ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
+      tooltipPosition="bottom"
+      aria-label="Toggle theme"
+    >
+      <i [class]="theme.isDark() ? 'pi pi-sun' : 'pi pi-moon'"></i>
+    </button>
+
+    <!-- Help -->
+    <button class="header__icon-btn" pTooltip="Help" tooltipPosition="bottom">
+      <i class="pi pi-question-circle"></i>
+    </button>
+
+    <!-- Notifications -->
+    <div class="header__notifications-wrapper">
+      <button
+        class="header__icon-btn"
+        (click)="toggleNotifications()"
+        pTooltip="Notifications"
+        tooltipPosition="bottom"
+      >
+        <i class="pi pi-bell"></i>
+        <span class="header__badge" *ngIf="unreadCount > 0">{{ unreadCount }}</span>
+      </button>
+
+      <!-- Notifications Dropdown -->
+      <div class="header__dropdown" *ngIf="showNotifications" (click)="$event.stopPropagation()">
+        <div class="header__dropdown-header">
+          <span>Notifications</span>
+          <span class="ds-badge ds-badge-info">{{ unreadCount }} new</span>
+        </div>
+        <div class="notification-list">
+          <div
+            *ngFor="let n of notifications"
+            class="notification-item"
+            [class.notification-item--unread]="!n.read"
+          >
+            <i [class]="getNotificationIcon(n.type)" [class.notification--success]="n.type === 'success'" [class.notification--warning]="n.type === 'warning'" [class.notification--info]="n.type === 'info'"></i>
+            <div class="notification-item__content">
+              <p class="notification-item__message">{{ n.message }}</p>
+              <span class="notification-item__time">{{ n.time }}</span>
+            </div>
+            <span class="notification-dot" *ngIf="!n.read"></span>
+          </div>
+        </div>
+        <div class="header__dropdown-footer">
+          <button class="ds-btn ds-btn-ghost" style="width: 100%; justify-content: center;">
+            View all notifications
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- User Profile -->
+    <div class="header__profile-wrapper">
+      <button class="header__profile-btn" (click)="toggleProfile()">
+        <span class="header__avatar">{{ user.initials }}</span>
+        <span class="header__user-name">{{ user.name }}</span>
+        <i class="pi pi-chevron-down" style="font-size: 10px; color: var(--ds-text-tertiary);"></i>
+      </button>
+
+      <!-- Profile Dropdown -->
+      <div class="header__dropdown header__dropdown--profile" *ngIf="showProfile">
+        <div class="profile-info">
+          <div class="header__avatar header__avatar--lg">{{ user.initials }}</div>
+          <div>
+            <p class="profile-info__name">{{ user.name }}</p>
+            <p class="profile-info__role">{{ user.role }}</p>
+            <p class="profile-info__email">{{ user.email }}</p>
+          </div>
+        </div>
+        <hr class="ds-divider">
+        <button class="profile-menu-item">
+          <i class="pi pi-user"></i> My Profile
+        </button>
+        <button class="profile-menu-item">
+          <i class="pi pi-cog"></i> Preferences
+        </button>
+        <hr class="ds-divider">
+        <button class="profile-menu-item profile-menu-item--danger">
+          <i class="pi pi-sign-out"></i> Sign Out
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Click outside overlay -->
+<div
+  class="header__click-outside"
+  *ngIf="showNotifications || showProfile"
+  (click)="showNotifications = false; showProfile = false"
+></div>

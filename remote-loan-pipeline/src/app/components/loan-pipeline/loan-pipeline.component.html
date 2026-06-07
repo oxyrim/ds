@@ -1,0 +1,249 @@
+<div class="loan-pipeline">
+
+  <!-- Toolbar -->
+  <div class="pipeline-toolbar">
+    <div class="toolbar__left">
+      <!-- Identifier type toggle -->
+      <div class="identifier-toggle">
+        <label class="identifier-toggle__option" (click)="identifierType = 'case'">
+          <span class="identifier-toggle__radio" [class.active]="identifierType === 'case'"></span>
+          Case File Identifier
+        </label>
+        <label class="identifier-toggle__option" (click)="identifierType = 'seller'">
+          <span class="identifier-toggle__radio" [class.active]="identifierType === 'seller'"></span>
+          Seller Loan Identifier
+        </label>
+      </div>
+
+      <!-- Search input -->
+      <div class="search-input">
+        <i class="pi pi-search"></i>
+        <input
+          type="text"
+          [placeholder]="identifierType === 'case' ? 'Search by Case File ID or Seller Loan ID' : 'Search by Seller Loan ID'"
+          [(ngModel)]="searchValue"
+          (ngModelChange)="onSearch($event)"
+        />
+      </div>
+
+      <!-- Sub-label -->
+      <span class="search-sublabel">Enter full or partial identifier</span>
+    </div>
+
+    <div class="toolbar__right">
+      <!-- Date filter -->
+      <button class="ds-btn ds-btn-secondary toolbar__date-btn">
+        <i class="pi pi-calendar"></i>
+        Last 7 Days
+        <i class="pi pi-chevron-down" style="font-size: 10px;"></i>
+      </button>
+
+      <!-- Filters -->
+      <button class="ds-btn ds-btn-secondary">
+        <i class="pi pi-filter"></i>
+        Filters
+      </button>
+
+      <!-- Customize columns -->
+      <button class="ds-btn ds-btn-secondary ds-btn-icon" pTooltip="Customize columns" tooltipPosition="bottom">
+        <i class="pi pi-sliders-h"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Selection bar -->
+  <div class="selection-bar" *ngIf="selectionCount === 0">
+    <label class="selection-bar__check">
+      <input
+        type="checkbox"
+        class="ds-checkbox"
+        [checked]="allPageSelected()"
+        (change)="onSelectAll($any($event.target).checked)"
+      />
+      <span>{{ showingStart() }} – {{ showingEnd() }} of {{ totalRecords() | number }} loans</span>
+    </label>
+    <button class="ds-btn ds-btn-ghost ds-btn-sm" style="color: var(--ds-text-tertiary);">
+      Clear Selection
+    </button>
+  </div>
+  <div class="selection-bar selection-bar--active" *ngIf="selectionCount > 0">
+    <label class="selection-bar__check">
+      <input
+        type="checkbox"
+        class="ds-checkbox"
+        [checked]="allPageSelected()"
+        (change)="onSelectAll($any($event.target).checked)"
+      />
+      <span class="selection-bar__count">{{ selectionCount }} of {{ pageSize() }} loans selected</span>
+    </label>
+    <button class="ds-btn ds-btn-ghost ds-btn-sm" (click)="clearSelection()">
+      Clear Selection
+    </button>
+  </div>
+
+  <!-- Table -->
+  <div class="table-container">
+    <table class="loan-table">
+      <thead>
+        <tr>
+          <th class="col-check"></th>
+          <th class="col-seller-id">Seller Loan ID</th>
+          <th class="col-source">Source</th>
+          <th class="col-case-id">Case File ID</th>
+          <th class="col-product">Product Name</th>
+          <th class="col-servicing">
+            Servicing
+            <i class="pi pi-info-circle info-icon" pTooltip="Default: Retained" tooltipPosition="top"></i>
+          </th>
+          <th class="col-price">Base Price</th>
+          <th class="col-srp">
+            SRP
+            <i class="pi pi-info-circle info-icon" pTooltip="Servicing Release Premium" tooltipPosition="top"></i>
+          </th>
+          <th class="col-llpas">
+            LLPAs
+            <i class="pi pi-info-circle info-icon" pTooltip="Loan-Level Price Adjustments" tooltipPosition="top"></i>
+          </th>
+          <th class="col-all-in">All-in Price</th>
+          <th class="col-upb">UPB</th>
+          <th class="col-updated">Last Updated</th>
+          <th class="col-status">Status</th>
+          <th class="col-actions">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          *ngFor="let loan of loans()"
+          [class.row--selected]="selectedIds().has(loan.id)"
+          [class.row--missing]="loan.status === 'Missing Data'"
+        >
+          <td class="col-check">
+            <input
+              type="checkbox"
+              class="ds-checkbox"
+              [checked]="selectedIds().has(loan.id)"
+              (change)="onSelectRow(loan.id)"
+            />
+          </td>
+
+          <td class="col-seller-id">
+            <a href="#" class="loan-link" (click)="$event.preventDefault()">{{ loan.sellerLoanId }}</a>
+          </td>
+
+          <td class="col-source">
+            <span class="source-badge" [class.source-badge--du]="loan.source === 'DU'" [class.source-badge--imported]="loan.source === 'Imported'">
+              {{ loan.source }}
+            </span>
+          </td>
+
+          <td class="col-case-id">
+            <span *ngIf="loan.caseFileId">{{ loan.caseFileId }}</span>
+            <span *ngIf="!loan.caseFileId" class="text-muted">N/A</span>
+          </td>
+
+          <td class="col-product">{{ loan.productName }}</td>
+
+          <td class="col-servicing">
+            <span class="servicing-badge" [class.servicing-badge--retained]="loan.servicing === 'Retained'" [class.servicing-badge--released]="loan.servicing === 'Released'">
+              {{ loan.servicing }}
+            </span>
+          </td>
+
+          <td class="col-price price-cell">{{ formatPrice(loan.basePrice) }}</td>
+          <td class="col-srp price-cell text-muted">{{ formatPrice(loan.srp) }}</td>
+          <td class="col-llpas price-cell" [ngClass]="getLlpaClass(loan.llpas)">
+            <span *ngIf="loan.llpas !== null && loan.llpas < 0">({{ formatPrice(Math.abs(loan.llpas!)) }})</span>
+            <span *ngIf="loan.llpas !== null && loan.llpas >= 0">{{ formatPrice(loan.llpas) }}</span>
+            <span *ngIf="loan.llpas === null" class="text-muted">–</span>
+          </td>
+          <td class="col-all-in price-cell price-cell--bold">{{ formatPrice(loan.allInPrice) }}</td>
+          <td class="col-upb">{{ formatUpb(loan.upb) }}</td>
+
+          <td class="col-updated">
+            <span class="updated-time">{{ formatDate(loan.lastUpdated) }}</span>
+          </td>
+
+          <td class="col-status">
+            <span class="status-indicator" [ngClass]="getStatusClass(loan.status)">
+              <span class="status-dot"></span>
+              {{ loan.status }}
+            </span>
+          </td>
+
+          <td class="col-actions">
+            <div class="actions-cell">
+              <button class="ds-btn ds-btn-secondary ds-btn-sm">View</button>
+              <button class="action-menu-btn" [pTooltip]="'More options'" tooltipPosition="left">
+                <i class="pi pi-ellipsis-v"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Empty state -->
+    <div class="empty-state" *ngIf="loans().length === 0">
+      <i class="pi pi-search"></i>
+      <p>No loans match your search criteria.</p>
+      <button class="ds-btn ds-btn-secondary" (click)="onSearch('')">Clear search</button>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination">
+    <div class="pagination__info">
+      Showing {{ showingStart() }}–{{ showingEnd() }} of {{ totalRecords() | number }} loans
+    </div>
+
+    <div class="pagination__controls">
+      <button class="page-btn" (click)="prevPage()" [disabled]="currentPage() === 0">
+        <i class="pi pi-chevron-left"></i>
+      </button>
+
+      <ng-container *ngFor="let page of pageNumbers()">
+        <button
+          *ngIf="page !== '...'"
+          class="page-btn"
+          [class.page-btn--active]="page === currentPage() + 1"
+          (click)="goToPage(page)"
+        >{{ page }}</button>
+        <span *ngIf="page === '...'" class="page-ellipsis">…</span>
+      </ng-container>
+
+      <button class="page-btn" (click)="nextPage()" [disabled]="currentPage() >= totalPages() - 1">
+        <i class="pi pi-chevron-right"></i>
+      </button>
+    </div>
+
+    <!-- Page size -->
+    <div class="pagination__size" style="position: relative;">
+      <button class="ds-btn ds-btn-secondary ds-btn-sm" (click)="showPageSizes = !showPageSizes">
+        {{ pageSize() }} / page <i class="pi pi-chevron-down" style="font-size: 10px; margin-left: 2px;"></i>
+      </button>
+      <div class="page-size-menu" *ngIf="showPageSizes">
+        <button *ngFor="let opt of pageSizeOptions" class="page-size-option" (click)="setPageSize(opt.value)" [class.active]="opt.value === pageSize()">
+          {{ opt.label }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bottom action bar -->
+<div class="action-bar">
+  <div class="action-bar__left">
+    <span class="action-bar__selection">{{ selectionCount }} loans selected</span>
+    <span class="action-bar__upb" *ngIf="selectionCount > 0">Total UPB: {{ formatUpb(selectionUpb) }}</span>
+  </div>
+  <div class="action-bar__right">
+    <button class="ds-btn ds-btn-secondary" (click)="refreshPricing()">
+      <i class="pi pi-refresh"></i>
+      Refresh Pricing
+    </button>
+    <button class="ds-btn ds-btn-primary" [disabled]="selectionCount === 0" (click)="proposeCommitment()">
+      <i class="pi pi-file-edit"></i>
+      Propose Commitment
+    </button>
+  </div>
+</div>

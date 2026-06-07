@@ -1,0 +1,9 @@
+// Layout styles are mostly defined in the global styles.scss.
+// This file holds only layout-specific overrides.
+
+.app-wrapper {
+  // Theme attribute triggers CSS variable switching for entire app
+  color: var(--ds-text-primary);
+  background: var(--ds-bg-app);
+  min-height: 100vh;
+}

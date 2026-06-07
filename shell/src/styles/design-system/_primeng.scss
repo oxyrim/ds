@@ -1,0 +1,169 @@
+// =============================================================================
+// PRIMENG OVERRIDES — Unified Platform Design System
+// Scoped overrides to align PrimeNG components with the design system tokens.
+// =============================================================================
+
+// ---- PrimeNG Button ---------------------------------------------------------
+.p-button {
+  font-size: var(--ds-font-size-sm) !important;
+  font-weight: var(--ds-font-weight-medium) !important;
+  border-radius: var(--ds-border-radius-md) !important;
+  transition: all var(--ds-transition-fast) !important;
+
+  &.p-button-sm {
+    padding: var(--ds-space-1) var(--ds-space-2) !important;
+    font-size: var(--ds-font-size-xs) !important;
+  }
+}
+
+// ---- PrimeNG Checkbox -------------------------------------------------------
+.p-checkbox .p-checkbox-box {
+  border-radius: var(--ds-border-radius-sm) !important;
+  border-color: var(--ds-border-color-strong) !important;
+  width: 16px !important;
+  height: 16px !important;
+
+  &.p-highlight {
+    background: var(--ds-color-primary) !important;
+    border-color: var(--ds-color-primary) !important;
+  }
+}
+
+// ---- PrimeNG Dropdown -------------------------------------------------------
+.p-dropdown {
+  border-radius: var(--ds-border-radius-md) !important;
+  border-color: var(--ds-border-color) !important;
+  font-size: var(--ds-font-size-sm) !important;
+
+  &:hover, &.p-focus { border-color: var(--ds-color-primary) !important; }
+}
+
+.p-dropdown-panel {
+  border-radius: var(--ds-border-radius-md) !important;
+  box-shadow: var(--ds-shadow-lg) !important;
+  border-color: var(--ds-border-color) !important;
+}
+
+.p-dropdown-item {
+  font-size: var(--ds-font-size-sm) !important;
+  padding: var(--ds-space-2) var(--ds-space-3) !important;
+
+  &.p-highlight { background: var(--ds-color-primary-light) !important; color: var(--ds-color-primary) !important; }
+}
+
+// ---- PrimeNG DataTable ------------------------------------------------------
+.p-datatable {
+  .p-datatable-header { border-radius: var(--ds-border-radius-lg) var(--ds-border-radius-lg) 0 0 !important; }
+
+  .p-datatable-thead > tr > th {
+    background: var(--ds-table-header-bg) !important;
+    color: var(--ds-table-header-text) !important;
+    font-size: var(--ds-font-size-xs) !important;
+    font-weight: var(--ds-font-weight-semibold) !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+    border-color: var(--ds-border-color) !important;
+    padding: var(--ds-space-3) var(--ds-space-3) !important;
+    white-space: nowrap;
+  }
+
+  .p-datatable-tbody > tr {
+    background: var(--ds-table-row-bg) !important;
+    transition: background var(--ds-transition-fast) !important;
+
+    &:hover { background: var(--ds-table-row-hover) !important; }
+
+    > td {
+      border-color: var(--ds-table-border) !important;
+      color: var(--ds-text-primary) !important;
+      font-size: var(--ds-font-size-sm) !important;
+      padding: var(--ds-space-3) !important;
+      vertical-align: middle !important;
+    }
+  }
+
+  .p-datatable-footer {
+    background: var(--ds-bg-surface-2) !important;
+    border-color: var(--ds-border-color) !important;
+    padding: var(--ds-space-3) var(--ds-space-4) !important;
+  }
+
+  .p-paginator {
+    background: var(--ds-bg-surface) !important;
+    border-color: var(--ds-border-color) !important;
+    border-radius: 0 0 var(--ds-border-radius-lg) var(--ds-border-radius-lg) !important;
+    font-size: var(--ds-font-size-sm) !important;
+    padding: var(--ds-space-2) var(--ds-space-4) !important;
+
+    .p-paginator-page {
+      border-radius: var(--ds-border-radius-sm) !important;
+      font-size: var(--ds-font-size-sm) !important;
+      min-width: 2rem !important;
+      height: 2rem !important;
+
+      &.p-highlight {
+        background: var(--ds-color-primary) !important;
+        color: white !important;
+        border-color: var(--ds-color-primary) !important;
+      }
+    }
+
+    .p-paginator-first, .p-paginator-prev,
+    .p-paginator-next, .p-paginator-last {
+      border-radius: var(--ds-border-radius-sm) !important;
+      min-width: 2rem !important;
+      height: 2rem !important;
+    }
+  }
+}
+
+// ---- PrimeNG Tag/Badge -------------------------------------------------------
+.p-tag {
+  border-radius: var(--ds-border-radius-full) !important;
+  font-size: var(--ds-font-size-xs) !important;
+  font-weight: var(--ds-font-weight-semibold) !important;
+  padding: 2px var(--ds-space-2) !important;
+}
+
+// ---- PrimeNG Tooltip --------------------------------------------------------
+.p-tooltip .p-tooltip-text {
+  font-size: var(--ds-font-size-xs) !important;
+  border-radius: var(--ds-border-radius-md) !important;
+  padding: var(--ds-space-2) var(--ds-space-3) !important;
+}
+
+// ---- PrimeNG Menu -----------------------------------------------------------
+.p-menu {
+  border-radius: var(--ds-border-radius-md) !important;
+  border-color: var(--ds-border-color) !important;
+  box-shadow: var(--ds-shadow-lg) !important;
+  min-width: 150px !important;
+
+  .p-menuitem-link {
+    font-size: var(--ds-font-size-sm) !important;
+    padding: var(--ds-space-2) var(--ds-space-3) !important;
+    border-radius: var(--ds-border-radius-sm) !important;
+  }
+}
+
+// ---- PrimeNG Chart ----------------------------------------------------------
+.p-chart {
+  canvas { border-radius: var(--ds-border-radius-md); }
+}
+
+// ---- PrimeNG Overlay Panel --------------------------------------------------
+.p-overlaypanel {
+  border-radius: var(--ds-border-radius-lg) !important;
+  box-shadow: var(--ds-shadow-xl) !important;
+  border-color: var(--ds-border-color) !important;
+}
+
+// ---- PrimeNG Input --------------------------------------------------------------------------
+.p-inputtext {
+  font-size: var(--ds-font-size-sm) !important;
+  border-radius: var(--ds-border-radius-md) !important;
+  border-color: var(--ds-border-color) !important;
+  padding: var(--ds-space-2) var(--ds-space-3) !important;
+
+  &:focus { border-color: var(--ds-color-primary) !important; }
+}

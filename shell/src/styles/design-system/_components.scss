@@ -1,0 +1,345 @@
+// =============================================================================
+// COMPONENT STYLES — Unified Platform Design System
+// Buttons, Cards, Forms, Badges, Tables
+// =============================================================================
+
+// ---- Buttons ----------------------------------------------------------------
+.ds-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-2) var(--ds-space-3);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: 1.4;
+  border-radius: var(--ds-border-radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--ds-transition-fast);
+  white-space: nowrap;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--ds-color-primary);
+    outline-offset: 2px;
+  }
+
+  i { font-size: var(--ds-font-size-sm); }
+}
+
+.ds-btn-primary {
+  background: var(--ds-color-primary);
+  color: #ffffff;
+  border-color: var(--ds-color-primary);
+
+  &:hover { background: var(--ds-color-primary-hover); border-color: var(--ds-color-primary-hover); }
+  &:active { transform: translateY(1px); }
+}
+
+.ds-btn-secondary {
+  background: var(--ds-bg-surface);
+  color: var(--ds-text-primary);
+  border-color: var(--ds-border-color);
+
+  &:hover { background: var(--ds-bg-surface-2); border-color: var(--ds-border-color-strong); }
+}
+
+.ds-btn-ghost {
+  background: transparent;
+  color: var(--ds-text-secondary);
+  border-color: transparent;
+
+  &:hover { background: var(--ds-bg-surface-2); color: var(--ds-text-primary); }
+}
+
+.ds-btn-sm {
+  padding: var(--ds-space-1) var(--ds-space-2);
+  font-size: var(--ds-font-size-xs);
+  border-radius: var(--ds-border-radius-sm);
+}
+
+.ds-btn-lg {
+  padding: var(--ds-space-3) var(--ds-space-5);
+  font-size: var(--ds-font-size-md);
+}
+
+.ds-btn-icon {
+  padding: var(--ds-space-2);
+  width: 32px;
+  height: 32px;
+  justify-content: center;
+}
+
+// ---- Cards ------------------------------------------------------------------
+.ds-card {
+  background: var(--ds-bg-surface);
+  border: 1px solid var(--ds-border-color);
+  border-radius: var(--ds-border-radius-lg);
+  box-shadow: var(--ds-shadow-sm);
+  overflow: hidden;
+}
+
+.ds-card-body {
+  padding: var(--ds-space-5);
+}
+
+.ds-card-header {
+  padding: var(--ds-space-4) var(--ds-space-5);
+  border-bottom: 1px solid var(--ds-border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ds-card-title {
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-semibold);
+  color: var(--ds-text-primary);
+  text-transform: uppercase;
+  letter-spacing: var(--ds-letter-spacing-wider);
+}
+
+// Summary metric card
+.ds-metric-card {
+  @extend .ds-card;
+  padding: var(--ds-space-5) var(--ds-space-6);
+
+  .ds-metric-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--ds-border-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--ds-font-size-lg);
+    margin-bottom: var(--ds-space-3);
+  }
+
+  .ds-metric-label {
+    font-size: var(--ds-font-size-sm);
+    font-weight: var(--ds-font-weight-medium);
+    color: var(--ds-text-secondary);
+    margin-bottom: var(--ds-space-1);
+  }
+
+  .ds-metric-value {
+    font-size: var(--ds-font-size-3xl);
+    font-weight: var(--ds-font-weight-bold);
+    color: var(--ds-text-primary);
+    line-height: var(--ds-line-height-tight);
+  }
+
+  .ds-metric-sub {
+    font-size: var(--ds-font-size-sm);
+    color: var(--ds-text-secondary);
+    margin-top: var(--ds-space-1);
+  }
+}
+
+// ---- Forms ------------------------------------------------------------------
+.ds-input {
+  display: flex;
+  align-items: center;
+  background: var(--ds-bg-surface);
+  border: 1px solid var(--ds-border-color);
+  border-radius: var(--ds-border-radius-md);
+  padding: var(--ds-space-2) var(--ds-space-3);
+  font-size: var(--ds-font-size-sm);
+  color: var(--ds-text-primary);
+  transition: border-color var(--ds-transition-fast);
+  width: 100%;
+
+  &:focus, &:focus-within {
+    border-color: var(--ds-color-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  }
+
+  &::placeholder { color: var(--ds-text-tertiary); }
+
+  input {
+    border: none;
+    background: transparent;
+    outline: none;
+    color: inherit;
+    font-size: inherit;
+    width: 100%;
+  }
+
+  i {
+    color: var(--ds-text-tertiary);
+    font-size: var(--ds-font-size-sm);
+    flex-shrink: 0;
+  }
+}
+
+.ds-search-input {
+  @extend .ds-input;
+  gap: var(--ds-space-2);
+  min-width: 240px;
+}
+
+// ---- Badges -----------------------------------------------------------------
+.ds-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  padding: 2px var(--ds-space-2);
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-semibold);
+  border-radius: var(--ds-border-radius-full);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.ds-badge-success {
+  background: var(--ds-color-success-bg);
+  color: var(--ds-color-success-text);
+  border: 1px solid var(--ds-color-success-border);
+}
+
+.ds-badge-warning {
+  background: var(--ds-color-warning-bg);
+  color: var(--ds-color-warning-text);
+  border: 1px solid var(--ds-color-warning-border);
+}
+
+.ds-badge-danger {
+  background: var(--ds-color-danger-bg);
+  color: var(--ds-color-danger-text);
+  border: 1px solid var(--ds-color-danger-border);
+}
+
+.ds-badge-info {
+  background: var(--ds-color-info-bg);
+  color: var(--ds-color-info-text);
+  border: 1px solid var(--ds-color-info-border);
+}
+
+.ds-badge-neutral {
+  background: var(--ds-color-neutral-bg);
+  color: var(--ds-color-neutral-text);
+  border: 1px solid var(--ds-color-neutral-border);
+}
+
+// Source badges (DU / Imported)
+.ds-badge-du {
+  background: #eff6ff;
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
+  font-weight: var(--ds-font-weight-bold);
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: var(--ds-font-size-xs);
+}
+
+.ds-badge-imported {
+  background: #f8fafc;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+  font-size: var(--ds-font-size-xs);
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+// Status dot badge
+.ds-status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-1-5);
+  font-size: var(--ds-font-size-sm);
+  color: var(--ds-text-primary);
+
+  &::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  &.ds-status-ready::before   { background: var(--ds-color-success); }
+  &.ds-status-missing::before { background: var(--ds-color-warning); }
+  &.ds-status-ineligible::before { background: var(--ds-color-neutral); }
+}
+
+// ---- Tables -----------------------------------------------------------------
+.ds-table-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--ds-border-color);
+  border-radius: var(--ds-border-radius-lg);
+  background: var(--ds-bg-surface);
+}
+
+.ds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--ds-font-size-sm);
+
+  thead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+
+    th {
+      background: var(--ds-table-header-bg);
+      color: var(--ds-table-header-text);
+      font-size: var(--ds-font-size-xs);
+      font-weight: var(--ds-font-weight-semibold);
+      text-transform: uppercase;
+      letter-spacing: var(--ds-letter-spacing-wide);
+      padding: var(--ds-space-3) var(--ds-space-3);
+      border-bottom: 1px solid var(--ds-border-color);
+      white-space: nowrap;
+      text-align: left;
+      user-select: none;
+    }
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--ds-table-border);
+    transition: background var(--ds-transition-fast);
+
+    &:hover { background: var(--ds-table-row-hover); }
+    &:last-child { border-bottom: none; }
+
+    td {
+      padding: var(--ds-space-3) var(--ds-space-3);
+      color: var(--ds-text-primary);
+      vertical-align: middle;
+    }
+  }
+}
+
+// ---- Dividers ---------------------------------------------------------------
+.ds-divider {
+  border: none;
+  border-top: 1px solid var(--ds-border-color);
+  margin: var(--ds-space-4) 0;
+}
+
+// ---- Tooltip target ---------------------------------------------------------
+.ds-info-icon {
+  color: var(--ds-text-tertiary);
+  font-size: var(--ds-font-size-xs);
+  cursor: help;
+  vertical-align: middle;
+  margin-left: 2px;
+
+  &:hover { color: var(--ds-text-secondary); }
+}
+
+// ---- Layout helpers ---------------------------------------------------------
+.ds-flex         { display: flex; }
+.ds-flex-col     { flex-direction: column; }
+.ds-items-center { align-items: center; }
+.ds-justify-between { justify-content: space-between; }
+.ds-justify-end  { justify-content: flex-end; }
+.ds-flex-1       { flex: 1; }
+.ds-flex-shrink-0 { flex-shrink: 0; }
+
+.ds-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

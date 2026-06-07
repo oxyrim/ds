@@ -1,0 +1,264 @@
+// =============================================================================
+// HEADER COMPONENT
+// =============================================================================
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--ds-header-height);
+  padding: 0 var(--ds-space-6);
+  background: var(--ds-bg-app);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 50;
+}
+
+.header__left {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+}
+
+.header__brand-hint {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+}
+
+.header__brand-label {
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-semibold);
+  color: var(--ds-text-tertiary);
+}
+
+.header__right {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+}
+
+// Icon buttons
+.header__icon-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--ds-border-radius-md);
+  background: transparent;
+  border: none;
+  color: var(--ds-text-secondary);
+  cursor: pointer;
+  transition: all var(--ds-transition-fast);
+  font-size: 15px;
+
+  &:hover {
+    background: var(--ds-border-color);
+    color: var(--ds-text-primary);
+  }
+}
+
+.header__badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 16px;
+  height: 16px;
+  background: var(--ds-color-danger);
+  color: #fff;
+  font-size: 9px;
+  font-weight: var(--ds-font-weight-bold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--ds-bg-app);
+}
+
+// Dropdowns
+.header__notifications-wrapper,
+.header__profile-wrapper {
+  position: relative;
+}
+
+.header__dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 340px;
+  background: var(--ds-bg-surface);
+  border: 1px solid var(--ds-border-color);
+  border-radius: var(--ds-border-radius-lg);
+  box-shadow: var(--ds-shadow-xl);
+  z-index: 1000;
+  animation: fadeIn 150ms ease;
+
+  &--profile { width: 280px; padding: var(--ds-space-3); }
+}
+
+.header__dropdown-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--ds-space-4) var(--ds-space-4) var(--ds-space-3);
+  border-bottom: 1px solid var(--ds-border-color);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-semibold);
+  color: var(--ds-text-primary);
+}
+
+.header__dropdown-footer {
+  padding: var(--ds-space-3) var(--ds-space-4);
+  border-top: 1px solid var(--ds-border-color);
+}
+
+// Notifications list
+.notification-list { max-height: 300px; overflow-y: auto; }
+
+.notification-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-3) var(--ds-space-4);
+  border-bottom: 1px solid var(--ds-border-color);
+  transition: background var(--ds-transition-fast);
+  position: relative;
+
+  &:last-child { border-bottom: none; }
+
+  &:hover { background: var(--ds-bg-surface-2); }
+
+  &--unread { background: var(--ds-color-info-bg); }
+
+  i {
+    font-size: 15px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .notification--success { color: var(--ds-color-success); }
+  .notification--warning { color: var(--ds-color-warning); }
+  .notification--info    { color: var(--ds-color-info); }
+}
+
+.notification-item__content { flex: 1; min-width: 0; }
+
+.notification-item__message {
+  font-size: var(--ds-font-size-sm);
+  color: var(--ds-text-primary);
+  line-height: 1.4;
+  margin-bottom: 2px;
+}
+
+.notification-item__time {
+  font-size: var(--ds-font-size-xs);
+  color: var(--ds-text-tertiary);
+}
+
+.notification-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--ds-color-primary);
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+// Profile button
+.header__profile-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-1-5) var(--ds-space-2);
+  background: transparent;
+  border: none;
+  border-radius: var(--ds-border-radius-md);
+  cursor: pointer;
+  transition: background var(--ds-transition-fast);
+
+  &:hover { background: var(--ds-bg-surface-2); }
+}
+
+.header__avatar {
+  width: 30px;
+  height: 30px;
+  background: var(--ds-color-primary);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-bold);
+  flex-shrink: 0;
+
+  &--lg {
+    width: 44px;
+    height: 44px;
+    font-size: var(--ds-font-size-md);
+  }
+}
+
+.header__user-name {
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+  color: var(--ds-text-primary);
+}
+
+// Profile dropdown content
+.profile-info {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-3);
+  margin-bottom: var(--ds-space-1);
+
+  p { margin: 0; }
+}
+
+.profile-info__name {
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-semibold);
+  color: var(--ds-text-primary);
+}
+
+.profile-info__role {
+  font-size: var(--ds-font-size-xs);
+  color: var(--ds-text-secondary);
+  margin-top: 2px;
+}
+
+.profile-info__email {
+  font-size: var(--ds-font-size-xs);
+  color: var(--ds-text-tertiary);
+}
+
+.profile-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+  width: 100%;
+  padding: var(--ds-space-2) var(--ds-space-3);
+  background: transparent;
+  border: none;
+  border-radius: var(--ds-border-radius-md);
+  font-size: var(--ds-font-size-sm);
+  color: var(--ds-text-primary);
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--ds-transition-fast);
+
+  &:hover { background: var(--ds-bg-surface-2); }
+
+  &--danger { color: var(--ds-color-danger); &:hover { background: var(--ds-color-danger-bg); } }
+
+  i { font-size: 14px; color: var(--ds-text-secondary); }
+}
+
+// Click-outside overlay
+.header__click-outside {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+}
