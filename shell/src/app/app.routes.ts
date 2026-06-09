@@ -57,6 +57,18 @@ export const routes: Routes = [
     data: { title: 'Settings' }
   },
   {
+    path: 'wc-demo',
+    loadComponent: () =>
+      import('./pages/wc-demo/wc-demo-page.component')
+        .then(m => m.WcDemoPageComponent)
+  },
+  {
+    path: 'wc-report',
+    loadComponent: () =>
+      import('./pages/wc-report/wc-report-page.component')
+        .then(m => m.WcReportPageComponent)
+  },
+  {
     path: '**',
     redirectTo: 'loan-pipeline'
   }

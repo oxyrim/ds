@@ -43,6 +43,13 @@ export class MockDataService {
         { label: 'Users',    icon: 'pi pi-users',          route: '/users' },
         { label: 'Settings', icon: 'pi pi-cog',            route: '/settings' }
       ]
+    },
+    {
+      title: 'Demos',
+      items: [
+        { label: 'WC MFE (Ang 19)', icon: 'pi pi-box',            route: '/wc-demo' },
+        { label: 'WC MFE Report',   icon: 'pi pi-file-edit',      route: '/wc-report' }
+      ]
     }
   ];
 
