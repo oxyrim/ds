@@ -1,0 +1,11 @@
+// =============================================================================
+// REMOTE MF-WC — global styles (standalone mode only)
+//
+// When embedded in the shell, this file is NOT loaded — the custom element
+// carries its own Shadow DOM styles. primeicons is imported globally so icon
+// fonts resolve; PrimeNG component CSS is injected into <head> at runtime and
+// the root component adopts it into the shadow root (see mf-wc-root.component).
+// =============================================================================
+@import 'primeicons/primeicons.css';
+
+*, *::before, *::after { box-sizing: border-box; }

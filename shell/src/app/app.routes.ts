@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { loadRemoteModule } from '@angular-architects/module-federation';
+import { startsWith } from './route-matchers';
 
 export const routes: Routes = [
   {
@@ -67,6 +68,15 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/wc-report/wc-report-page.component')
         .then(m => m.WcReportPageComponent)
+  },
+  {
+    // startsWith (not a fixed path) so the web component keeps ownership of all
+    // /mf-wc/** sub-routes — its internal router writes them into the URL while
+    // this wrapper stays mounted.
+    matcher: startsWith('mf-wc'),
+    loadComponent: () =>
+      import('./pages/mf-wc/mf-wc-page.component')
+        .then(m => m.MfWcPageComponent)
   },
   {
     path: '**',

@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "mf-wc",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["start"],
+      "cwd": "remote-mf-wc",
+      "port": 4204
+    },
+    {
+      "name": "shell",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["start"],
+      "cwd": "shell",
+      "port": 4200
+    }
+  ]
+}

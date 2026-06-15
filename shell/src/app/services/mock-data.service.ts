@@ -48,7 +48,8 @@ export class MockDataService {
       title: 'Demos',
       items: [
         { label: 'WC MFE (Ang 19)', icon: 'pi pi-box',            route: '/wc-demo' },
-        { label: 'WC MFE Report',   icon: 'pi pi-file-edit',      route: '/wc-report' }
+        { label: 'WC MFE Report',   icon: 'pi pi-file-edit',      route: '/wc-report' },
+        { label: 'MF + WC (Ang 20)', icon: 'pi pi-sitemap',       route: '/mf-wc' }
       ]
     }
   ];
